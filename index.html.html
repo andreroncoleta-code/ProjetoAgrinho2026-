@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoVida Integrada — Projeto Agrinho</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde-escuro: #1a3d2b;
+    --verde-medio: #2d6a4f;
+    --verde-claro: #52b788;
+    --verde-brilho: #95d5b2;
+    --terra: #8B5E3C;
+    --terra-claro: #c9a06e;
+    --agua: #1e6091;
+    --agua-claro: #48cae4;
+    --solar: #f4a261;
+    --solar-claro: #ffd166;
+    --branco: #f8f9f0;
+    --creme: #ede8d0;
+    --texto: #1a2515;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--verde-escuro);
+    color: var(--branco);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 30% 50%, #2d6a4f55 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, #1e609133 0%, transparent 50%),
+                linear-gradient(160deg, #0d2117 0%, #1a3d2b 50%, #0a1f13 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    border: 1px solid #52b78820;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse-ring 4s ease-in-out infinite;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 900px; height: 900px;
+    border-radius: 50%;
+    border: 1px solid #52b78810;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse-ring 4s ease-in-out infinite 1s;
+  }
+
+  @keyframes pulse-ring {
+    0%,100% { transform: translate(-50%,-50%) scale(1); opacity: 0.5; }
+    50% { transform: translate(-50%,-50%) scale(1.05); opacity: 1; }
+  }
+
+  .badge {
+    background: linear-gradient(135deg, var(--verde-claro), var(--agua-claro));
+    color: var(--verde-escuro);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    border-radius: 100px;
+    margin-bottom: 30px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    font-weight: 900;
+    line-height: 1.05;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--verde-brilho), var(--agua-claro), var(--solar-claro));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--verde-brilho);
+    margin-top: 20px;
+    text-align: center;
+    max-width: 600px;
+    line-height: 1.7;
+    position: relative;
+    z-index: 2;
+    font-weight: 300;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 50px;
+    position: relative;
+    z-index: 2;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--verde-claro);
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--verde-brilho);
+    opacity: 0.7;
+  }
+
+  /* FLUXO CENTRAL */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--verde-claro);
+    text-align: center;
+    margin-bottom: 60px;
+    opacity: 0.8;
+  }
+
+  section {
+    padding: 80px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* MAPA DO ECOSSISTEMA */
+  .ecosystem-map {
+    background: linear-gradient(135deg, #0d2117, #1a3d2b);
+    padding: 80px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ecosystem-map::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2352b788' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .flow-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .flow-card {
+    background: linear-gradient(145deg, #ffffff08, #ffffff03);
+    border: 1px solid #52b78820;
+    border-radius: 20px;
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    cursor: default;
+  }
+
+  .flow-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--card-accent);
+    border-radius: 20px 20px 0 0;
+  }
+
+  .flow-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--card-accent);
+    box-shadow: 0 20px 60px -20px var(--card-shadow);
+  }
+
+  .flow-card .card-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    color: var(--card-accent);
+    margin-bottom: 16px;
+    opacity: 0.8;
+  }
+
+  .flow-card .card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .flow-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--branco);
+  }
+
+  .flow-card p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: #d4e8d4;
+    opacity: 0.85;
+    margin-bottom: 16px;
+  }
+
+  .flow-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .flow-tag {
+    font-size: 0.65rem;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    border-radius: 100px;
+    background: var(--card-accent);
+    color: var(--verde-escuro);
+    font-weight: 700;
+    opacity: 0.9;
+  }
+
+  /* CORES POR CATEGORIA */
+  .cat-agua { --card-accent: #48cae4; --card-shadow: #48cae440; }
+  .cat-energia { --card-accent: #f4a261; --card-shadow: #f4a26140; }
+  .cat-solo { --card-accent: #c9a06e; --card-shadow: #c9a06e40; }
+  .cat-tech { --card-accent: #a8dadc; --card-shadow: #a8dadc40; }
+  .cat-alimento { --card-accent: #95d5b2; --card-shadow: #95d5b240; }
+  .cat-cultura { --card-accent: #e9c46a; --card-shadow: #e9c46a40; }
+  .cat-gas { --card-accent: #b7b7a4; --card-shadow: #b7b7a440; }
+
+  /* FLUXO DE INTERLIGAÇÃO */
+  .integration-section {
+    background: linear-gradient(180deg, #1a3d2b, #0d2117);
+    padding: 80px 20px;
+  }
+
+  .cycle-container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .cycle-item {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 0;
+    position: relative;
+  }
+
+  .cycle-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 27px;
+    top: 60px;
+    bottom: -30px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--cycle-color), transparent);
+  }
+
+  .cycle-dot {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--cycle-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    box-shadow: 0 0 30px var(--cycle-color);
+    margin-top: 4px;
+  }
+
+  .cycle-content {
+    padding: 0 0 48px 0;
+  }
+
+  .cycle-content h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+    color: var(--cycle-color);
+  }
+
+  .cycle-content p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: #b8d4b8;
+  }
+
+  /* PILARES */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto 60px;
+  }
+
+  @media(max-width: 600px) {
+    .pillars { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; }
+  }
+
+  .pillar {
+    background: linear-gradient(145deg, #ffffff08, #ffffff03);
+    border: 1px solid #52b78825;
+    border-radius: 16px;
+    padding: 28px 20px;
+    text-align: center;
+  }
+
+  .pillar-icon { font-size: 2rem; margin-bottom: 12px; display: block; }
+  .pillar h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+    color: var(--verde-claro);
+  }
+  .pillar p { font-size: 0.82rem; color: #b8d4b8; line-height: 1.6; }
+
+  /* FOOTER */
+  .project-footer {
+    background: #080f0b;
+    padding: 48px 20px;
+    text-align: center;
+    border-top: 1px solid #52b78815;
+  }
+
+  .gralha {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 16px;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .footer-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--verde-claro);
+    margin-bottom: 8px;
+  }
+
+  .footer-sub {
+    font-size: 0.82rem;
+    color: #6a9a6a;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .scroll-cue {
+    margin-top: 50px;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0.5;
+    animation: fadeInUp 2s ease 1s both;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, transparent, var(--verde-claro));
+    animation: scroll-line 2s ease-in-out infinite;
+  }
+
+  @keyframes scroll-line {
+    0%,100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(0.6); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 0.5; transform: translateY(0); }
+  }
+
+  .arrow-down { font-size: 0.7rem; color: var(--verde-claro); letter-spacing: 2px; }
+
+  /* INTERLIGAÇÃO VISUAL */
+  .connection-banner {
+    background: linear-gradient(135deg, var(--verde-medio), var(--agua));
+    border-radius: 24px;
+    padding: 40px;
+    margin: 40px auto;
+    max-width: 900px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .connection-banner::before {
+    content: '♻';
+    position: absolute;
+    font-size: 200px;
+    opacity: 0.05;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .connection-banner h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    margin-bottom: 16px;
+  }
+
+  .connection-banner p {
+    font-size: 0.92rem;
+    line-height: 1.8;
+    opacity: 0.9;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">🌿 Projeto Agrinho — Sustentabilidade Integrada</div>
+  <h1>EcoVida <span>Integrada</span></h1>
+  <p class="hero-sub">Um ecossistema onde cada elemento alimenta o próximo — água, terra, energia e tecnologia em perfeito ciclo natural.</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">11</div>
+      <div class="stat-label">Sistemas</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">0</div>
+      <div class="stat-label">Resíduos</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Ciclo</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Sustentável</div>
+    </div>
+  </div>
+  <div class="scroll-cue">
+    <div class="scroll-line"></div>
+    <div class="arrow-down">EXPLORE</div>
+  </div>
+</div>
+
+<!-- OS 11 SISTEMAS -->
+<div class="ecosystem-map">
+  <div style="max-width:1200px; margin:0 auto;">
+    <p class="section-label">Os 11 sistemas do projeto</p>
+    <h2 class="section-title">Cada parte do ecossistema</h2>
+    <p style="text-align:center;color:#95d5b2;max-width:600px;margin:0 auto 60px;font-size:0.92rem;line-height:1.7;">Cada sistema foi pensado para não apenas funcionar sozinho, mas para alimentar e fortalecer todos os outros.</p>
+
+    <div class="flow-grid">
+
+      <div class="flow-card cat-agua">
+        <div class="card-num">SISTEMA 01</div>
+        <span class="card-icon">🌧️</span>
+        <h3>Captação de Água da Chuva</h3>
+        <p>As calhas captam toda a água da chuva e direcionam para um reservatório central. Essa água abastece a horta, a estufa hidropônica e o lago, criando a base de todo o ciclo hídrico do projeto.</p>
+        <div class="flow-tags">
+          <span class="flow-tag">Água</span>
+          <span class="flow-tag">Custo Zero</span>
+          <span class="flow-tag">Ciclo Fechado</span>
+        </div>
+      </div>
+
+      <div class="flow-card cat-gas">
+        <div class="card-num">SISTEMA 02</div>
+        <span class="card-icon">⚗️</span>
+        <h3>Biodigestor Doméstico</h3>
+        <p>Todo resíduo orgânico da casa — restos de comida, cascas, sobras — entra no biodigestor. O processo gera biogás para o fogão e outros equipamentos, eliminando o uso de gás de cozinha convencional e ainda produz biofertilizante líquido.</p>
+        <div class="flow-tags">
+          <span class="flow-tag">Biogás</span>
+          <span class="flow-tag">Zero Lixo</span>
+          <span class="flow-tag">Fertilizante</span>
+        </div>
+      </div>
+
+      <div class="flow-card cat-agua">
+        <div class="card-num">SISTEMA 03</div>
+        <span class="card-icon">🌿</span>
+        <h3>Estufa Hidropônica por Gravidade</h3>
+        <p>Sistema hidropônico inovador onde a água circula de um lado para o outro usando apenas a gravidade — sem bombas elétricas. Tecnologia acessível que produz alimentos de forma rápida e eficiente, mostrando ao mundo uma nova forma de agricultura.</p>
+        <div class="flow-tags">
+          <span class="flow-tag">Hidroponia</span>
+          <span class="flow-tag">Gravidade</span>
+          <span class="flow-tag">Inovação</span>
+        </div>
+      </div>
+
+      <div class="flow-card cat-solo">
+        <div class="card-num">SISTEMA 04</div>
+        <span class="card-icon">🪱</span>
+        <h3>Minhocário — Fertilidade Viva</h3>
+        <p>As minhocas processam matéria orgânica e produzem húmus, o fertilizante natural mais rico do mundo. O minhocário abastece continuamente a horta maior com nutrientes, fechando o ciclo de nutrição do solo sem nenhum produto químico.</p>
+        <div class="flow-tags">
+          <span class="flow-tag">Húmus</span>
+          <span class="flow-tag">Natural</span>
+          <span class="flow-tag">Solo Vivo</span>
+        </div>
+      </div>
+
+      <div class="flow-card cat-alimento">
+        <div class="card-num">SISTEMA 05</div>
+        <span class="card-icon">🥬</span>
+        <h3>Horta Inteligente com 6 Canteiros</h3>
+        <p>Seis canteiros com sistema de gotejamento e pequenos painéis que monitoram o nível de nutrientes do solo em tempo real. Produz alimentos para consumo próprio, feiras e mercados — gerando renda sustentável para a família.</p>
+        <div class="flow-tags">
+          <span class="flow-tag">Gotejamento</span>
+          <span class="flow-tag">Monitoramento</span>
+          <span class="flow-tag">Renda</span>
+        </div>
+      </div>
+
+      <div class="flow-card cat-tech">
+        <div class="card-num">SISTEMA 06</div>
+        <span class="card-icon">🤖</span>
+        <h3>Robô Capinador com Arduino</h3>
+        <p>Aranha robótica controlada por celular ou controle, usa microcargas elétricas para queimar ervas daninhas sem fogo, sem venenos químicos. Tecnologia Arduino acessível que protege a horta de forma 100% ecológica.</p>
+        <div class="flow-tags">
+          <span class="flow-tag">Arduino</span>
+          <span class="flow-tag">Sem Veneno</span>
+          <span class="flow-tag">IoT</span>
+        </div>
+      </div>
+
+      <div class="flow-card cat-energia">
+        <div class="card-num">SISTEMA 07</div>
+        <span class="card-icon">💧⚡</span>
+        <h3>Mini Hidroelétrica no Lago</h3>
+        <p>O lago gera energia elétrica limpa através de um sistema hidrelétrico em miniatura. Demonstra que é possível produzir energia sem poluir, usando apenas o fluxo natural da água — um laboratório vivo de energia limpa.</p>
+        <div class="flow-tags">
+          <span class="flow-tag">Energia Limpa</span>
+          <span class="flow-tag">Hidroelétrica</span>
+          <span class="flow-tag">Autossuficiência</span>
+        </div>
+      </div>
+
+      <div class="flow-card cat-energia">
+        <div class="card-num">SISTEMA 08</div>
+        <span class="card-icon">☀️</span>
+        <h3>Energia Solar com Postes Inteligentes</h3>
+        <p>Placas solares abastecem a casa e postes com sensores crepusculares que se acendem automaticamente ao anoitecer — exatamente como os postes reais das cidades. Educação + tecnologia solar em cada detalhe do projeto.</p>
+        <div class="flow-tags">
+          <span class="flow-tag">Solar</span>
+          <span class="flow-tag">Automação</span>
+          <span class="flow-tag">Sensor</span>
+        </div>
+      </div>
+
+      <div class="flow-card cat-solo">
+        <div class="card-num">SISTEMA 09</div>
+        <span class="card-icon">🐄🐔</span>
+        <h3>Criação Animal + Triturador de Compostagem</h3>
+        <p>Fezes de vacas e galinhas passam por um triturador que as transforma em fertilizante pronto para a horta. Nenhum resíduo animal é descartado — tudo vira nutrição para o solo, fechando mais um ciclo da fazenda.</p>
+        <div class="flow-tags">
+          <span class="flow-tag">Compostagem</span>
+          <span class="flow-tag">Pecuária</span>
+          <span class="flow-tag">Zero Desperdício</span>
+        </div>
+      </div>
+
+      <div class="flow-card cat-alimento">
+        <div class="card-num">SISTEMA 10</div>
+        <span class="card-icon">🐟</span>
+        <h3>Aquaponia — Peixes Fertilizando a Horta</h3>
+        <p>Caixa d'água elevada com peixes: a água rica em nutrientes das fezes dos peixes desce por gravidade até a horta em sistema de gotejamento. Dois sistemas em um — piscicultura + irrigação fertlizante sem energia elétrica.</p>
+        <div class="flow-tags">
+          <span class="flow-tag">Aquaponia</span>
+          <span class="flow-tag">Gravidade</span>
+          <span class="flow-tag">Dois em Um</span>
+        </div>
+      </div>
+
+      <div class="flow-card cat-cultura">
+        <div class="card-num">SISTEMA 11</div>
+        <span class="card-icon">🐦</span>
+        <h3>Araucárias, Lago e Gralha Azul</h3>
+        <p>Ao redor do lago, araucárias celebram a identidade cultural paranaense. Um monumento da Gralha Azul — símbolo do Paraná e guardiã das araucárias na natureza — ancora a memória e o orgulho da nossa terra no centro do projeto.</p>
+        <div class="flow-tags">
+          <span class="flow-tag">Cultura</span>
+          <span class="flow-tag">Paraná</span>
+          <span class="flow-tag">Biodiversidade</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FLUXO DE INTERLIGAÇÃO -->
+<div class="integration-section">
+  <div style="max-width:1200px;margin:0 auto;">
+    <p class="section-label">Como tudo se conecta</p>
+    <h2 class="section-title">O Ciclo Perfeito</h2>
+    <p style="text-align:center;color:#95d5b2;max-width:600px;margin:0 auto 60px;font-size:0.92rem;line-height:1.7;">Cada sistema alimenta o próximo em um ciclo contínuo, onde o resíduo de um se torna o recurso do outro.</p>
+
+    <div class="cycle-container">
+
+      <div class="cycle-item" style="--cycle-color: #48cae4;">
+        <div class="cycle-dot">🌧️</div>
+        <div class="cycle-content">
+          <h4>A Chuva Inicia Tudo</h4>
+          <p>A água captada pelas calhas abastece o lago, a estufa hidropônica e a caixa d'água dos peixes — sendo o primeiro elo de toda a cadeia hídrica do projeto.</p>
+        </div>
+      </div>
+
+      <div class="cycle-item" style="--cycle-color: #b7b7a4;">
+        <div class="cycle-dot">⚗️</div>
+        <div class="cycle-content">
+          <h4>Os Resíduos Viram Energia e Adubo</h4>
+          <p>O lixo orgânico da casa vai para o biodigestor → vira biogás para o fogão. As fezes dos animais vão para o triturador → viram fertilizante para a horta. As minhocas processam o restante → húmus para os canteiros.</p>
+        </div>
+      </div>
+
+      <div class="cycle-item" style="--cycle-color: #95d5b2;">
+        <div class="cycle-dot">🐟</div>
+        <div class="cycle-content">
+          <h4>Os Peixes Irrigam a Horta</h4>
+          <p>A água da caixa elevada com peixes desce por gravidade até os 6 canteiros da horta em gotejamento — fertilizando e irrigando ao mesmo tempo, sem bomba, sem energia elétrica.</p>
+        </div>
+      </div>
+
+      <div class="cycle-item" style="--cycle-color: #f4a261;">
+        <div class="cycle-dot">☀️⚡</div>
+        <div class="cycle-content">
+          <h4>Sol e Água Geram Energia</h4>
+          <p>As placas solares alimentam a casa e os postes inteligentes. O lago alimenta o mini sistema hidroelétrico. Juntos, tornam o projeto energeticamente autossuficiente e funcionam como demonstração educativa de fontes limpas.</p>
+        </div>
+      </div>
+
+      <div class="cycle-item" style="--cycle-color: #a8dadc;">
+        <div class="cycle-dot">🤖</div>
+        <div class="cycle-content">
+          <h4>A Tecnologia Protege o Ciclo</h4>
+          <p>O robô Arduino elimina ervas daninhas sem veneno, o painel dos canteiros monitora o solo em tempo real e a estufa hidropônica usa gravidade para circular água — tecnologia a serviço da natureza, não contra ela.</p>
+        </div>
+      </div>
+
+      <div class="cycle-item" style="--cycle-color: #e9c46a;">
+        <div class="cycle-dot">🐦</div>
+        <div class="cycle-content">
+          <h4>A Cultura Dá Significado ao Todo</h4>
+          <p>As araucárias e a Gralha Azul não são decoração — são o lembrete de que sustentar a natureza é sustentar nossa identidade. O projeto nasce da terra paranaense e fala de quem somos.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- BANNER DE CONEXÃO -->
+    <div class="connection-banner">
+      <h3>🔄 Um ecossistema sem desperdício</h3>
+      <p>Chuva → água → peixes → fertilizante → horta → alimento → resíduo → biodigestor → energia → casa → resíduo → minhocas → húmus → horta. O ciclo nunca para. Cada recurso é usado, reusado e devolvido à terra de uma forma diferente.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PILARES -->
+<section>
+  <p class="section-label">Sustentabilidade completa</p>
+  <h2 class="section-title">Os 3 Pilares do Projeto</h2>
+  <div class="pillars">
+    <div class="pillar">
+      <span class="pillar-icon">🌍</span>
+      <h4>Ambiental</h4>
+      <p>Zero veneno, zero queima, zero desperdício. Cada resíduo vira recurso. A natureza é parceira, não obstáculo.</p>
+    </div>
+    <div class="pillar">
+      <span class="pillar-icon">💰</span>
+      <h4>Econômico</h4>
+      <p>Redução de contas de energia, gás e adubo. A horta gera renda em mercados e feiras. Tecnologia barata e acessível.</p>
+    </div>
+    <div class="pillar">
+      <span class="pillar-icon">👨‍👩‍👧</span>
+      <h4>Social</h4>
+      <p>Educação prática para jovens do campo. Valorização da cultura paranaense. Modelo replicável para outras famílias.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="project-footer">
+  <span class="gralha">🐦</span>
+  <div class="footer-title">EcoVida Integrada</div>
+  <div class="footer-sub" style="margin-top:6px;">Projeto Agrinho · Paraná · Sustentabilidade que começa no campo</div>
+  <p style="color:#3d6b3d;font-size:0.78rem;margin-top:24px;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.6;">
+    "Como a Gralha Azul planta a araucária ao enterrar seus frutos, cada ação sustentável do projeto semeia um futuro melhor para as próximas gerações."
+  </p>
+</div>
+
+</body>
+</html>
